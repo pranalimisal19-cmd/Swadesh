@@ -1,0 +1,283 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us - Swadesh</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Dancing+Script:wght@500;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --maroon: #7a1212;
+      --maroon-dark: #5c0b0e;
+      --gold: #c98a2b;
+      --gold-light: #f3d9a4;
+      --cream: #fdf1dc;
+      --saffron: #ff9933;
+      --green: #2e8b3d;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #3b1a12;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,226,170,.55), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(255,226,170,.45), transparent 45%),
+        var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ---------- Header ---------- */
+    .site-header { position: relative; background: transparent; padding: .8rem 0; }
+    .logo { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+    .logo .lotus { font-size: 3.4rem; line-height: 1; filter: drop-shadow(0 2px 3px rgba(201,138,43,.45)); animation: glow 3s ease-in-out infinite; }
+    @keyframes glow { 50% { transform: scale(1.08) rotate(-3deg); } }
+    .logo .name { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 3.2rem; color: var(--maroon); line-height: 1; display: block; }
+    .logo .tag { font-family: 'Cormorant Garamond', serif; font-weight: 600; color: var(--maroon); font-size: 1.15rem; }
+    .logo .tag i { font-size: .4rem; vertical-align: middle; color: var(--gold); margin: 0 .35rem; }
+    .logo-divider { width: 2px; height: 85px; background: var(--gold); opacity: .7; margin: 0 1.5rem; }
+
+    .navbar-nav .nav-link {
+      font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.2rem;
+      color: #3b1a12; padding: .5rem 1.1rem !important; border-radius: 50px; transition: .3s;
+    }
+    .navbar-nav .nav-link i { margin-right: .35rem; color: var(--maroon-dark); }
+    .navbar-nav .nav-link:hover { color: var(--maroon); transform: translateY(-2px); }
+    .navbar-nav .nav-link.active { background: var(--maroon); color: #fff; box-shadow: 0 6px 16px rgba(122,18,18,.35); }
+    .navbar-nav .nav-link.active i { color: #fff; }
+    .btn-account {
+      background: var(--maroon); color: #fff; border-radius: 50px; padding: .6rem 1.4rem;
+      font-weight: 500; border: 0; transition: .3s;
+    }
+    .btn-account:hover { background: var(--maroon-dark); color: #fff; transform: translateY(-3px); }
+
+    /* Ornamental border strip */
+    .border-strip {
+      height: 16px; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+      background:
+        repeating-linear-gradient(90deg, transparent 0 8px, rgba(201,138,43,.55) 8px 10px, transparent 10px 18px),
+        #fbe7c0;
+    }
+
+    /* Corner mandalas */
+    .corner { position: absolute; font-size: 7rem; color: rgba(201,138,43,.35); line-height: 1; pointer-events: none; animation: spin 40s linear infinite; }
+    .corner.tl { top: -30px; left: -30px; } .corner.tr { top: 20px; right: -30px; }
+    .corner.bl { bottom: 30px; left: -30px; } .corner.br { bottom: 30px; right: -30px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ---------- Title ---------- */
+    .about-title { text-align: center; position: relative; padding-top: 1.2rem; }
+    .title-ornament { display: flex; align-items: center; justify-content: center; gap: .8rem; color: var(--gold); font-size: 2.6rem; }
+    .title-ornament::before, .title-ornament::after { content: ''; width: 25%; max-width: 280px; height: 1px; background: var(--gold); }
+    .about-title h1 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(2.4rem, 5vw, 3.6rem); color: var(--maroon); margin: 0; }
+    .about-title .script { font-family: 'Dancing Script', cursive; font-size: clamp(1.4rem, 3vw, 2rem); color: var(--maroon); font-weight: 600; }
+    .diamond { width: 12px; height: 12px; background: var(--gold); transform: rotate(45deg); margin: .4rem auto 0; }
+
+    /* ---------- Left art ---------- */
+    .art-wrap { position: relative; min-height: 520px; }
+    .flag-swash { position: absolute; top: -20px; left: -60px; width: 120%; height: 230px; overflow: hidden; pointer-events: none; }
+    .flag-swash span { position: absolute; display: block; height: 55px; width: 130%; border-radius: 100% 0 0 100%; transform-origin: left center; }
+    .flag-swash .saf { background: linear-gradient(90deg, var(--saffron), rgba(255,153,51,.1)); top: 20px; transform: rotate(-22deg); }
+    .flag-swash .wht { background: linear-gradient(90deg, rgba(255,255,255,.8), rgba(255,255,255,0)); top: 70px; transform: rotate(-12deg); }
+    .flag-swash .grn { background: linear-gradient(90deg, var(--green), rgba(46,139,61,.1)); top: 115px; transform: rotate(-3deg); }
+
+    .scene { position: relative; height: 430px; perspective: 1000px; }
+    .scene .el { position: absolute; transition: transform .4s; filter: drop-shadow(0 8px 10px rgba(0,0,0,.25)); }
+    .scene .el:hover { transform: translateY(-10px) scale(1.08); }
+    .gate { left: 2%; bottom: 150px; font-size: 6rem; }
+    .taj { left: 28%; bottom: 190px; font-size: 7.5rem; }
+    .temple { left: 56%; bottom: 160px; font-size: 7rem; }
+    .trees { left: 0; right: 0; bottom: 110px; font-size: 3rem; text-align: center; letter-spacing: 4px; opacity: .85; }
+    .mask { left: 0; bottom: 20px; font-size: 5.5rem; }
+    .lamp { left: 20%; bottom: 30px; font-size: 5rem; }
+    .pot { left: 36%; bottom: 20px; font-size: 3.6rem; }
+    .dancer { left: 48%; bottom: 20px; font-size: 7rem; }
+    .feather { right: 2%; bottom: 40px; font-size: 5rem; }
+    .flower { right: 18%; bottom: 0; font-size: 3.4rem; }
+    .birds { left: 38%; top: 20px; font-size: 1.6rem; animation: fly 6s ease-in-out infinite; }
+    @keyframes fly { 50% { transform: translate(25px,-12px); } }
+    .float-a { animation: bob 5s ease-in-out infinite; }
+    @keyframes bob { 50% { margin-bottom: 12px; } }
+
+    .discover { font-family: 'Dancing Script', cursive; font-weight: 600; font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--maroon); line-height: 1.15; transform: rotate(-4deg); margin: 1rem 0 0 1.5rem; }
+    .swoosh { width: 220px; height: 4px; background: linear-gradient(90deg, var(--maroon), transparent); border-radius: 4px; margin-left: 2rem; }
+
+    /* ---------- Info card ---------- */
+    .info-card {
+      background: rgba(255,248,235,.85); border: 1px solid var(--gold); border-radius: 22px;
+      padding: 1.8rem 2rem 1.2rem; box-shadow: 0 12px 35px rgba(122,18,18,.15); backdrop-filter: blur(6px);
+    }
+    .info-block { padding: 1rem 0; border-bottom: 1px solid rgba(201,138,43,.7); transition: .3s; }
+    .info-block:hover { transform: translateX(8px); }
+    .info-block h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.5rem; color: var(--maroon); display: flex; align-items: center; gap: .7rem; margin-bottom: .4rem; }
+    .info-block h3 .lotus { font-size: 1.9rem; }
+    .info-block p { margin: 0 0 0 0; padding-left: 2.6rem; font-size: 1.02rem; line-height: 1.65; }
+
+    .mini-features { display: flex; flex-wrap: wrap; padding-top: 1.2rem; }
+    .mini { flex: 1 1 25%; text-align: center; padding: .4rem .5rem; font-size: .95rem; line-height: 1.25; transition: .3s; }
+    .mini i { display: block; font-size: 2.1rem; color: var(--maroon); margin-bottom: .3rem; transition: .4s; }
+    .mini:hover i { transform: translateY(-6px) rotateY(360deg); }
+    @media (min-width: 768px) { .mini + .mini { border-left: 1px solid var(--gold); } }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      background: var(--maroon); color: var(--gold-light); text-align: center; padding: 1.1rem 0;
+      font-family: 'Great Vibes', cursive; font-size: 2rem; position: relative;
+    }
+    .site-footer .line { display: inline-block; width: 18%; height: 1px; background: var(--gold-light); vertical-align: middle; margin: 0 1rem; position: relative; }
+    .site-footer .line::after { content: ''; position: absolute; top: -3px; width: 7px; height: 7px; background: var(--gold-light); border-radius: 50%; }
+    .site-footer .line.l::after { right: 0; } .site-footer .line.r::after { left: 0; }
+    .site-footer .lotus { font-size: 2rem; vertical-align: middle; margin-right: .5rem; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: .9s ease; }
+    .reveal.left { transform: translateX(-60px); }
+    .reveal.right { transform: translateX(60px); }
+    .reveal.show { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <span class="corner tl">✺</span>
+  <div class="container-xl">
+    <nav class="navbar navbar-expand-lg p-0">
+      <a class="logo" href="#">
+        <span class="lotus">🪷</span>
+        <span>
+          <span class="name">Swadesh</span>
+          <span class="tag">Tradition <i class="bi bi-circle-fill"></i> Culture <i class="bi bi-circle-fill"></i> Pride</span>
+        </span>
+      </a>
+      <span class="logo-divider d-none d-lg-block"></span>
+
+      <button class="navbar-toggler ms-auto" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav mx-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-house-door-fill"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-bag-fill"></i>Shop</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#"><i class="bi bi-info-circle-fill"></i>About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-headset"></i>Contact</a></li>
+        </ul>
+        <div class="dropdown">
+          <button class="btn btn-account dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-person-fill me-1"></i>My Account</button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#">Login</a></li>
+            <li><a class="dropdown-item" href="#">Register</a></li>
+            <li><a class="dropdown-item" href="#">My Orders</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="border-strip"></div>
+
+<!-- ============ MAIN ============ -->
+<main class="position-relative">
+  <span class="corner tr">✺</span>
+  <span class="corner bl">✺</span>
+
+  <div class="container-xl pb-4">
+
+    <!-- Title -->
+    <div class="about-title reveal">
+      <div class="title-ornament">🪷</div>
+      <h1>About Us</h1>
+      <div class="script">Rooted in Tradition, Crafted for You</div>
+      <div class="diamond"></div>
+    </div>
+
+    <div class="row g-4 align-items-center mt-1">
+
+      <!-- Left: artwork -->
+      <div class="col-lg-6 reveal left">
+        <div class="art-wrap">
+          <div class="flag-swash d-none d-md-block"><span class="saf"></span><span class="wht"></span><span class="grn"></span></div>
+          <div class="scene">
+            <span class="el birds">🕊️ 🕊️ 🕊️</span>
+            <span class="el gate float-a">🏛️</span>
+            <span class="el taj">🕌</span>
+            <span class="el temple float-a" style="animation-delay:.8s">🛕</span>
+            <span class="el trees">🌳🌴🌳🌳🌴🌳</span>
+            <span class="el mask">🎭</span>
+            <span class="el lamp">🪔</span>
+            <span class="el pot">🏺</span>
+            <span class="el dancer float-a" style="animation-delay:.4s">💃</span>
+            <span class="el feather">🦚</span>
+            <span class="el flower">🌼</span>
+          </div>
+          <div class="discover">Discover India's<br>Timeless Traditions.</div>
+          <div class="swoosh"></div>
+        </div>
+      </div>
+
+      <!-- Right: info card -->
+      <div class="col-lg-6 reveal right">
+        <div class="info-card">
+
+          <div class="info-block">
+            <h3><span class="lotus">🪷</span>Our Story</h3>
+            <p>Swadesh was born from a simple idea — to bring the rich heritage and timeless traditions of India closer to you. We celebrate our culture through handcrafted products, traditional wear, and authentic Indian treasures that carry the essence of our roots.</p>
+          </div>
+
+          <div class="info-block">
+            <h3><span class="lotus">🪷</span>Our Mission</h3>
+            <p>To promote Indian culture and support local artisans by offering high-quality, handcrafted and traditional products, while providing a seamless and joyful shopping experience.</p>
+          </div>
+
+          <div class="info-block" style="border-bottom:0">
+            <h3><span class="lotus">🪷</span>Our Vision</h3>
+            <p>To become a trusted platform that connects people with the heart of India — its traditions, art, and craftsmanship — across the world.</p>
+          </div>
+
+          <div class="mini-features border-top pt-3" style="border-color:rgba(201,138,43,.7)!important">
+            <div class="mini"><i class="bi bi-shield-fill-check"></i>Trusted<br>Shopping</div>
+            <div class="mini"><i class="bi bi-cup-hot-fill"></i>Authentic<br>Products</div>
+            <div class="mini"><i class="bi bi-truck"></i>Fast &amp; Reliable<br>Delivery</div>
+            <div class="mini"><i class="bi bi-heart"></i>Support<br>Indian Artisans</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <span class="line l d-none d-md-inline-block"></span>
+  <span class="lotus">🪷</span>Swadesh – Bringing India Closer to You
+  <span class="line r d-none d-md-inline-block"></span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en, i) => {
+      if (en.isIntersecting) {
+        setTimeout(() => en.target.classList.add('show'), i * 150);
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Subtle 3D parallax on the artwork
+  const scene = document.querySelector('.scene');
+  scene.addEventListener('mousemove', e => {
+    const r = scene.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    scene.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`;
+  });
+  scene.addEventListener('mouseleave', () => scene.style.transform = 'none');
+</script>
+</body>
+</html>
