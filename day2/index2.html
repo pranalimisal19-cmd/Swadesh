@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swadesh - Tradition • Culture • Pride</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --maroon: #7a1212;
+      --maroon-dark: #5c0b0e;
+      --gold: #c98a2b;
+      --gold-light: #f3d9a4;
+      --cream: #fdf6ec;
+    }
+    body { font-family: 'Poppins', sans-serif; background: var(--cream); color: #3b1a12; }
+    h1, h2, h3, h4, h5, .brand-font { font-family: 'Playfair Display', serif; }
+
+    /* ---------- Top bar ---------- */
+    .topbar { background: var(--maroon-dark); color: #fff; font-size: .9rem; }
+    .topbar .highlight { color: var(--gold-light); }
+    .topbar a { color: #fff; margin: 0 .5rem; transition: .3s; }
+    .topbar a:hover { color: var(--gold-light); transform: translateY(-2px); display: inline-block; }
+
+    /* ---------- Navbar ---------- */
+    .navbar { background: var(--cream); box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+    .logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+    .logo .lotus { font-size: 3rem; line-height: 1; filter: drop-shadow(0 2px 3px rgba(201,138,43,.4)); }
+    .logo .name { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 2.6rem; color: var(--maroon); line-height: 1; }
+    .logo .tag { font-family: 'Cormorant Garamond', serif; font-weight: 600; color: var(--maroon); font-size: 1.05rem; letter-spacing: .5px; }
+    .logo .tag i { font-size: .45rem; vertical-align: middle; color: var(--gold); margin: 0 .3rem; }
+    .navbar .nav-link { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.2rem; color: #3b1a12; padding: .45rem 1.1rem !important; border-radius: 50px; }
+    .navbar .nav-link.active { background: var(--maroon); color: #fff; }
+    .navbar .nav-link:not(.active):hover { color: var(--maroon); }
+    .search-box { border: 1px solid #c9b79c; border-radius: 50px; background: #fff8ee; padding: .35rem 1rem; display: flex; align-items: center; min-width: 290px; }
+    .search-box input { border: 0; background: transparent; outline: 0; width: 100%; font-size: .9rem; }
+    .nav-icon { font-size: 1.5rem; color: var(--maroon-dark); position: relative; }
+    .cart-badge { position: absolute; top: -8px; right: -10px; background: var(--maroon); color: #fff; font-size: .65rem; border-radius: 50%; width: 18px; height: 18px; display: grid; place-items: center; }
+
+    /* ---------- Hero ---------- */
+    .hero-slide {
+      min-height: 370px; position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 70% 30%, rgba(255,214,150,.9), transparent 50%),
+        linear-gradient(180deg, #f6c58a 0%, #f9dcae 45%, #e9b777 100%);
+    }
+    .hero-slide.s2 { background: radial-gradient(circle at 70% 30%, rgba(255,200,170,.9), transparent 50%), linear-gradient(180deg, #f2a37e 0%, #f9d2b0 55%, #e3a06a 100%); }
+    .hero-slide.s3 { background: radial-gradient(circle at 70% 30%, rgba(255,235,180,.9), transparent 50%), linear-gradient(180deg, #e9c46a 0%, #f8e4b5 55%, #d9a84e 100%); }
+    .mandala { position: absolute; font-size: 7rem; color: rgba(201,138,43,.35); line-height: 1; }
+    .mandala.tl { top: -25px; left: -25px; } .mandala.bl { bottom: -25px; left: -25px; }
+    .mandala.tr { top: -25px; right: -25px; } .mandala.br { bottom: -25px; right: -25px; }
+    .hero-title { font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 700; color: var(--maroon-dark); line-height: 1.1; }
+    .divider-ornament { display: flex; align-items: center; gap: .6rem; color: var(--maroon); max-width: 460px; }
+    .divider-ornament::before, .divider-ornament::after { content: ''; flex: 1; height: 1px; background: var(--maroon); opacity: .7; }
+    .hero-sub { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.6rem; color: #4a1c10; }
+    .btn-maroon { background: var(--maroon); color: #fff; border-radius: 50px; padding: .65rem 1.8rem; font-weight: 500; border: 0; transition: .3s; box-shadow: 0 6px 18px rgba(122,18,18,.35); }
+    .btn-maroon:hover { background: var(--maroon-dark); color: #fff; transform: translateY(-3px); }
+    .btn-maroon i { transition: .3s; } .btn-maroon:hover i { transform: translateX(5px); }
+
+    /* Hero art (replace with your own image) */
+    .hero-art { position: relative; height: 350px; }
+    .hero-art .monument { position: absolute; bottom: 40px; font-size: 7.5rem; filter: drop-shadow(0 8px 10px rgba(0,0,0,.25)); }
+    .hero-art .m1 { left: 4%; font-size: 6rem; } .hero-art .m2 { left: 28%; font-size: 9rem; bottom: 55px; } .hero-art .m3 { left: 56%; font-size: 7rem; }
+    .hero-art .dancer { position: absolute; right: 2%; bottom: 25px; font-size: 8rem; }
+    .hero-art .elephant { position: absolute; left: 40%; bottom: 0; font-size: 5.5rem; }
+    .hero-art .pot { position: absolute; left: 62%; bottom: 0; font-size: 4rem; }
+    .water { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: linear-gradient(180deg, rgba(120,150,150,.35), rgba(90,110,100,.6)); }
+    .float-slow { animation: bob 5s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-10px); } }
+
+    .carousel-control-prev, .carousel-control-next { width: 7%; }
+    .ctrl-btn { background: var(--maroon); color: #fff; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+
+    /* ---------- Categories ---------- */
+    .section-heading { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--maroon); display: flex; align-items: center; justify-content: center; gap: .8rem; }
+    .section-heading::before, .section-heading::after { content: ''; width: 90px; height: 1px; background: var(--maroon); opacity: .6; }
+    .cat-card { border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.12); transition: .35s; text-decoration: none; display: block; height: 100%; }
+    .cat-card:hover { transform: translateY(-10px) scale(1.03); box-shadow: 0 16px 28px rgba(122,18,18,.3); }
+    .cat-img { height: 115px; display: grid; place-items: center; font-size: 3.6rem; background: linear-gradient(135deg, #fbead0, #f1cf9a); transition: .4s; }
+    .cat-card:hover .cat-img { transform: scale(1.1); }
+    .cat-img-wrap { overflow: hidden; }
+    .cat-label { background: var(--maroon); color: #fff; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.1rem; padding: .5rem .3rem; min-height: 56px; display: flex; align-items: center; justify-content: center; line-height: 1.1; }
+
+    /* ---------- Features ---------- */
+    .features { background: #fbeedb; border-top: 1px solid #ecd7b3; border-bottom: 1px solid #ecd7b3; }
+    .feature { display: flex; align-items: center; justify-content: center; gap: .8rem; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.1rem; line-height: 1.2; }
+    .feature i { font-size: 2.2rem; color: var(--maroon-dark); }
+    @media (min-width: 992px) { .feature + .feature { border-left: 1px solid var(--maroon); } }
+
+    /* ---------- Bottom banner ---------- */
+    .promo { display: flex; flex-wrap: wrap; align-items: stretch; background: linear-gradient(90deg, #f6c58a, #f8dcb0); overflow: hidden; }
+    .promo-left { background: var(--maroon); color: #fff; flex: 1 1 340px; padding: 2rem 2.5rem; display: flex; flex-direction: column; justify-content: center; clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); }
+    .promo-left h3 { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: 1.9rem; line-height: 1.3; }
+    .promo-items { flex: 2 1 400px; display: flex; }
+    .promo-item { flex: 1; display: grid; place-items: center; font-size: 4.5rem; transition: .4s; min-height: 140px; }
+    .promo-item:nth-child(1) { background: #8c1d2c; } .promo-item:nth-child(2) { background: #4a5a2e; }
+    .promo-item:nth-child(3) { background: #b8453a; } .promo-item:nth-child(4) { background: #1f4e79; }
+    .promo-item:hover { flex: 1.5; font-size: 5.5rem; }
+    .promo-right { flex: 0 0 auto; display: flex; align-items: center; padding: 1rem 2rem; }
+
+    footer { background: var(--maroon-dark); color: #f3d9a4; text-align: center; padding: 1.2rem 0; font-size: .9rem; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: .8s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar py-2">
+  <div class="container-fluid px-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div><i class="bi bi-truck me-2"></i>Free Shipping Across India <span class="mx-2">|</span> <span class="highlight">Celebrate Indian Culture with Swadesh</span></div>
+    <div class="d-flex align-items-center">
+      <a href="#"><i class="bi bi-instagram"></i></a>
+      <a href="#"><i class="bi bi-facebook"></i></a>
+      <a href="#"><i class="bi bi-youtube"></i></a>
+      <span class="mx-3 d-none d-md-inline">|</span>
+      <div class="dropdown d-none d-md-block">
+        <a class="dropdown-toggle text-decoration-none" href="#" data-bs-toggle="dropdown">Welcome, Guest</a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item text-dark" href="#">Login</a></li>
+          <li><a class="dropdown-item text-dark" href="#">Register</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-lg sticky-top py-2">
+  <div class="container-fluid px-4">
+    <a class="logo" href="#">
+      <span class="lotus">🪷</span>
+      <span>
+        <span class="name d-block">Swadesh</span>
+        <span class="tag">Tradition <i class="bi bi-circle-fill"></i> Culture <i class="bi bi-circle-fill"></i> Pride</span>
+      </span>
+    </a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav mx-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Shop</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#categories">Handloom Fabrics</a></li>
+            <li><a class="dropdown-item" href="#categories">Handicrafts</a></li>
+            <li><a class="dropdown-item" href="#categories">Traditional Jewellery</a></li>
+            <li><a class="dropdown-item" href="#categories">Home Decor</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Our Culture</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <div class="search-box">
+          <input type="text" placeholder="Search authentic Indian products...">
+          <i class="bi bi-search"></i>
+        </div>
+        <a href="#" class="nav-icon"><i class="bi bi-person-fill"></i></a>
+        <a href="#" class="nav-icon"><i class="bi bi-cart3"></i><span class="cart-badge">0</span></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO CAROUSEL ============ -->
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+  <div class="carousel-inner">
+
+    <div class="carousel-item active">
+      <div class="hero-slide">
+        <span class="mandala tl">✺</span><span class="mandala bl">✺</span><span class="mandala tr">✺</span>
+        <div class="container-fluid px-5 h-100">
+          <div class="row align-items-center" style="min-height:370px;">
+            <div class="col-lg-5 text-center py-4">
+              <h1 class="hero-title">Discover India's<br>Timeless Traditions</h1>
+              <div class="divider-ornament mx-auto my-3"><i class="bi bi-flower1 fs-4"></i></div>
+              <p class="hero-sub">Shop Authentic. Celebrate Indian.</p>
+              <a href="#categories" class="btn btn-maroon mt-2">Explore Our Collection <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+            <div class="col-lg-7 d-none d-lg-block">
+              <div class="hero-art">
+                <span class="monument m1 float-slow">🛕</span>
+                <span class="monument m2">🕌</span>
+                <span class="monument m3 float-slow">🛕</span>
+                <span class="elephant float-slow">🐘</span>
+                <span class="pot">🏺</span>
+                <span class="dancer float-slow">💃</span>
+                <div class="water"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <div class="hero-slide s2">
+        <span class="mandala tl">✺</span><span class="mandala br">✺</span>
+        <div class="container-fluid px-5">
+          <div class="row align-items-center" style="min-height:370px;">
+            <div class="col-lg-5 text-center py-4">
+              <h1 class="hero-title">Handwoven Heritage<br>For Every Home</h1>
+              <div class="divider-ornament mx-auto my-3"><i class="bi bi-flower1 fs-4"></i></div>
+              <p class="hero-sub">Sarees, fabrics &amp; handloom wonders.</p>
+              <a href="#categories" class="btn btn-maroon mt-2">Shop Handloom <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+            <div class="col-lg-7 d-none d-lg-flex justify-content-center align-items-center" style="font-size:9rem;">
+              <span class="float-slow">🧵</span><span class="float-slow" style="animation-delay:.5s">👘</span><span class="float-slow" style="animation-delay:1s">🪡</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <div class="hero-slide s3">
+        <span class="mandala tr">✺</span><span class="mandala bl">✺</span>
+        <div class="container-fluid px-5">
+          <div class="row align-items-center" style="min-height:370px;">
+            <div class="col-lg-5 text-center py-4">
+              <h1 class="hero-title">Crafted by Artisans,<br>Loved Worldwide</h1>
+              <div class="divider-ornament mx-auto my-3"><i class="bi bi-flower1 fs-4"></i></div>
+              <p class="hero-sub">Handicrafts, jewellery &amp; terracotta art.</p>
+              <a href="#categories" class="btn btn-maroon mt-2">Discover Crafts <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+            <div class="col-lg-7 d-none d-lg-flex justify-content-center align-items-center" style="font-size:9rem;">
+              <span class="float-slow">📿</span><span class="float-slow" style="animation-delay:.5s">🪔</span><span class="float-slow" style="animation-delay:1s">🐘</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <button class="carousel-control-prev" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="ctrl-btn"><i class="bi bi-chevron-left"></i></span></button>
+  <button class="carousel-control-next" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="ctrl-btn"><i class="bi bi-chevron-right"></i></span></button>
+</div>
+
+<!-- ============ SHOP BY CATEGORY ============ -->
+<section id="categories" class="py-4">
+  <div class="container-fluid px-4 px-lg-5">
+    <h2 class="section-heading h3 mb-4 reveal"><i class="bi bi-flower1 text-warning"></i> Shop by Category <i class="bi bi-flower1 text-warning"></i></h2>
+    <div class="row g-3 justify-content-center row-cols-2 row-cols-md-4 row-cols-xl-8">
+      <div class="col reveal"><a href="#" class="cat-card"><div class="cat-img-wrap"><div class="cat-img">🧣</div></div><div class="cat-label">Handloom Fabrics</div></a></div>
+      <div class="col reveal"><a href="#" class="cat-card"><div class="cat-img-wrap"><div class="cat-img">🐘</div></div><div class="cat-label">Handicrafts</div></a></div>
+      <div class="col reveal"><a href="#" class="cat-card"><div class="cat-img-wrap"><div class="cat-img">📿</div></div><div class="cat-label">Traditional Jewellery</div></a></div>
+      <div class="col reveal"><a href="#" class="cat-card"><div class="cat-img-wrap"><div class="cat-img">🥻</div></div><div class="cat-label">Traditional Wear</div></a></div>
+      <div class="col reveal"><a href="#" class="cat-card"><div class="cat-img-wrap"><div class="cat-img">🏺</div></div><div class="cat-label">Terracotta Art</div></a></div>
+      <div class="col reveal"><a href="#" class="cat-card"><div class="cat-img-wrap"><div class="cat-img">🪵</div></div><div class="cat-label">Wooden Crafts</div></a></div>
+      <div class="col reveal"><a href="#" class="cat-card"><div class="cat-img-wrap"><div class="cat-img">🪔</div></div><div class="cat-label">Home Decor</div></a></div>
+      <div class="col reveal"><a href="#" class="cat-card"><div class="cat-img-wrap"><div class="cat-img">🔔</div></div><div class="cat-label">Others</div></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES STRIP ============ -->
+<section class="features py-3">
+  <div class="container">
+    <div class="row g-3 text-center">
+      <div class="col-6 col-lg-3 feature"><i class="bi bi-shield-fill-check"></i><span>Safe &amp; Secure<br>Shopping</span></div>
+      <div class="col-6 col-lg-3 feature"><i class="bi bi-truck"></i><span>Fast &amp; Reliable<br>Delivery</span></div>
+      <div class="col-6 col-lg-3 feature"><i class="bi bi-bank2"></i><span>Authentic Indian<br>Products</span></div>
+      <div class="col-6 col-lg-3 feature"><i class="bi bi-headset"></i><span>24/7 Customer<br>Support</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROMO BANNER ============ -->
+<section class="promo">
+  <div class="promo-left">
+    <h3>Bringing the Essence<br>of India to Your Home</h3>
+    <div class="divider-ornament mt-2" style="color:var(--gold-light)"><i class="bi bi-flower1"></i></div>
+  </div>
+  <div class="promo-items">
+    <div class="promo-item">🛋️</div>
+    <div class="promo-item">✨</div>
+    <div class="promo-item">🪑</div>
+    <div class="promo-item">🧰</div>
+  </div>
+  <div class="promo-right">
+    <a href="#" class="btn btn-maroon">Shop Now <i class="bi bi-arrow-right ms-1"></i></a>
+  </div>
+</section>
+
+<footer>
+  &copy; <span id="yr"></span> Swadesh &mdash; Tradition • Culture • Pride. All rights reserved.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Scroll reveal with stagger
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en, i) => {
+      if (en.isIntersecting) {
+        setTimeout(() => en.target.classList.add('show'), i * 90);
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
